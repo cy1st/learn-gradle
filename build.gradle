@@ -1,0 +1,39 @@
+import sun.tools.jar.Main
+
+plugins {
+//    id 'java'
+    id "application"
+    // Apply the maven publish plugin
+    id('maven-publish')
+}
+
+group = 'org.example'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    //以下称为GAV坐标；
+    //GAV 代表 Group、Artifact 和 Version — 唯一标识存储库中库的三个信息片段
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {//run任务的来源，用于执行主方法
+    mainClass = "org.example.Main"
+}
+
+// 注册一个copy任务
+//tasks.register("copyTask", Copy) {
+//    from("source")
+//    into("target")
+//    include("*.jar")
+//}
+
